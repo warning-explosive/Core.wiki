@@ -1,0 +1,8 @@
+IResolvable
+IExternalResolvable
+ICollectionDecorator
+
+IDecorator
+IConditionalDecorator
+ICollectionDecorator
+IConditionalCollectionDecorator
