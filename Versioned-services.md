@@ -1,0 +1,2 @@
+IVersioned<TService>
+IVersionFor<TService>
