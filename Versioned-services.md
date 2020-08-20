@@ -6,7 +6,7 @@
 
 **`IVersionFor<TService>`** - abstraction for versions. Could be resolved directly from `IDependencyContainer` or injected in another service as collection dependency, via constructor injection e.g. Doesn't contains original service in resolved collection.
 
-`IVersionedContainer` - abstraction of container, which can open version scope. Scope could be manipulated by next methods:
+**`IVersionedContainer`** - abstraction of container, which can open version scope. Scope could be manipulated by next methods:
 
     // for registered versions
     IDisposable UseVersion<TService, TVersion>()
@@ -18,3 +18,4 @@
 
 * Collection resolvable services must be injected into single resolvable composite, which supports versions.
 * If you defines version (implementation of `IVersionFor<TService>`), you must use `IVersioned<TService>` abstraction everywhere. Container verifies dependencies and would throw an error, if you defined version in code and injected it without `IVersioned<TService>` wrapper.
+* You could inject `IVersioned<TService>` without defining any versions. Container will apply registration of versioned service automatically. It сan be useful for testing.
