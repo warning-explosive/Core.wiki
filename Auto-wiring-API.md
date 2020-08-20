@@ -44,3 +44,5 @@ Supported collections types for injection:
 **UnregisteredAttribute** - implementations marked with this attribute will be skipped at auto-registration stage. After registration if any types marked with _UnregisteredAttribute_ finded, container would throw an exception.
 
 **OpenGenericFallBackAttribute** - for generic services, e.g. `ISomeService<TContext>`, where we want to have the default open-generic implementation.
+
+**DependencyAttribute** - sorts decorators, collection resolvable services and [versions](https://github.com/warning-explosive/Core/wiki/Versioned-services) by specified dependencies.
