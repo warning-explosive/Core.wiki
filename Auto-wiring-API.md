@@ -20,6 +20,7 @@
     DependencyContainer.ResolveCollection<ISomeService>();          // returns IEnumerable<ISomeService>
     DependencyContainer.ResolveCollection(typeof(ISomeService));    // returns IEnumerable<object>
 
+Collections have deterministic order and have sorted by _DependencyAttribute_.
 Supported collections types for injection:
     
     IEnumerable<TCollectionResolvable>
