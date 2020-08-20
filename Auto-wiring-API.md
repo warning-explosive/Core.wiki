@@ -10,7 +10,7 @@
     DependencyContainer.Resolve(typeof(SomeServiceImpl));    // returns SomeServiceImpl instance as object
 
 
-**IExternalResolvable** - `IResolvable` analogue for third-party types.
+**`IExternalResolvable<TService>`** - `IResolvable` analogue for third-party types.
 
     MyType : IExternalResolvable<IComparable<string>> { }
     DependencyContainer.Resolve<IComparable<string>>();    // returns MyType instance as IComparable<string> service
@@ -31,13 +31,13 @@ Supported collections types for injection:
 
 ## Decorators
 
-**IDecorator<TService>** - represents decorator, which registered in container and applied on single resolvable service.
+**`IDecorator<TService>`** - represents decorator, which registered in container and applied on single resolvable service.
 
-**IConditionalDecorator<TServiceCollection, TAttribute>** - represents decorator, which registered in container and applied conditionally on single resolvable service marked with specified attribute.
+**`IConditionalDecorator<TServiceCollection, TAttribute>`** - represents decorator, which registered in container and applied conditionally on single resolvable service marked with specified attribute.
 
-**ICollectionDecorator<TServiceCollection>** - represents decorator, which registered in container and applied on each collection resolvable service.
+**`ICollectionDecorator<TServiceCollection>`** - represents decorator, which registered in container and applied on each collection resolvable service.
 
-**IConditionalCollectionDecorator<TServiceCollection, TAttribute>** - represents decorator, which registered in container and applied conditionally on each collection resolvable service marked with specified attribute.
+**`IConditionalCollectionDecorator<TServiceCollection, TAttribute>`** - represents decorator, which registered in container and applied conditionally on each collection resolvable service marked with specified attribute.
 
 ## Attributes
 
