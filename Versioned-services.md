@@ -8,10 +8,13 @@
 
 `IVersionedContainer` - abstraction of container, which can open version scope. Scope could be manipulated by next methods:
 
-    IDisposable UseVersion<TService, TVersion>()                                   // for registered in the container versions
-    IDisposable UseVersion<TService>(Func<IVersionFor<TService>> versionFactory)   // for externally managed from container services, e.g.for moqs 
+    // for registered versions
+    IDisposable UseVersion<TService, TVersion>()
+
+    // for externally managed from container services, e.g. for moqs
+    IDisposable UseVersion<TService>(Func<IVersionFor<TService>> versionFactory)
 
 ## Design decisions
 
 * Collection resolvable services must be injected into single resolvable composite, which supports versions.
-* If you defines version (implementation of IVersionFor<TService>), you must use IVersioned<TService> abstraction everywhere. Container verifies dependencies and would throw an error, if you defined version in code and injected it without IVersioned<TService> wrapper.
+* If you defines version (implementation of `IVersionFor<TService>`), you must use `IVersioned<TService>` abstraction everywhere. Container verifies dependencies and would throw an error, if you defined version in code and injected it without `IVersioned<TService>` wrapper.
