@@ -2,7 +2,7 @@
 
 ## Interfaces
 
-**IResolvable** - represents a single service.
+**IResolvable** - represents a single resolvable service.
 
     DependencyContainer.Resolve<ISomeService>();             // returns ISomeService instance
     DependencyContainer.Resolve(typeof(ISomeService));       // returns ISomeService instance as object
@@ -31,10 +31,13 @@ Supported collections types for injection:
 
 ## Decorators
 
-    IDecorator<TService>
-    IConditionalDecorator<TServiceCollection, TAttribute>
-    ICollectionDecorator<TServiceCollection>
-    IConditionalCollectionDecorator<TServiceCollection, TAttribute>
+**IDecorator<TService>** - represents decorator, which registered in container and applied on single resolvable service.
+
+**IConditionalDecorator<TServiceCollection, TAttribute>** - represents decorator, which registered in container and applied conditionally on single resolvable service marked with specified attribute.
+
+**ICollectionDecorator<TServiceCollection>** - represents decorator, which registered in container and applied on each collection resolvable service.
+
+**IConditionalCollectionDecorator<TServiceCollection, TAttribute>** - represents decorator, which registered in container and applied conditionally on each collection resolvable service marked with specified attribute.
 
 ## Attributes
 
