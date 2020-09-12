@@ -1,8 +1,11 @@
-**Service** - interface or concrete implementation inherited from resolvable interface and could be resolved directly from `IDependencyContainer` or injected in another service as dependency via constructor injection e.g.
+**Service** - interface or concrete implementation inherited from resolvable interface and could be resolved directly from `IDependencyContainer` or injected in another service as dependency,  e.g. via constructor injection.
 
 ## Interfaces
 
 **IResolvable** - represents a single resolvable service.
+
+    interface ISomeService : IResolvable { }
+    class SomeServiceImpl : ISomeService { }
 
     DependencyContainer.Resolve<ISomeService>();             // returns ISomeService instance
     DependencyContainer.Resolve(typeof(ISomeService));       // returns ISomeService instance as object
@@ -15,7 +18,10 @@
     MyType : IExternalResolvable<IComparable<string>> { }
     DependencyContainer.Resolve<IComparable<string>>();    // returns MyType instance as IComparable<string> service
 
-**ICollectionResolvable** - represents resolvable collection of services.
+
+**`ICollectionResolvable<TService>`** - represents resolvable collection of services.
+
+    interface ISomeService : ICollectionResolvable<ISomeService>
 
     DependencyContainer.ResolveCollection<ISomeService>();          // returns IEnumerable<ISomeService>
     DependencyContainer.ResolveCollection(typeof(ISomeService));    // returns IEnumerable<object>
@@ -29,6 +35,7 @@ Supported collections types for injection:
     IReadOnlyCollection<TCollectionResolvable>
     IReadOnlyList<TCollectionResolvable>
 
+
 ## Decorators
 
 **`IDecorator<TService>`** - represents decorator, which registered in container and applied on single resolvable service.
@@ -38,6 +45,7 @@ Supported collections types for injection:
 **`ICollectionDecorator<TServiceCollection>`** - represents decorator, which registered in container and applied on each collection resolvable service.
 
 **`IConditionalCollectionDecorator<TServiceCollection, TAttribute>`** - represents decorator, which registered in container and applied conditionally on each collection resolvable service marked with specified attribute.
+
 
 ## Attributes
 
