@@ -19,4 +19,4 @@
 * Collection resolvable services must be injected into single resolvable composite, which supports versions.
 * If you defines version (implementation of `IVersionFor<TService>`), you must use `IVersioned<TService>` abstraction everywhere. Container verifies dependencies and would throw an error, if you defined version in code and injected it without `IVersioned<TService>` wrapper.
 * You could inject `IVersioned<TService>` without defining any versions. Container will apply registration of versioned service automatically. It сan be useful for testing.
-* You must register `IVersioned<TService>` by hand only for open-generic services and specify its closed versions. For this purpose you can use `IRegistrationContainer.RegisterVersioned(Type closedGenericService)` method.
+* You must register `IVersioned<TService>` by hand only for open-generic services and for services registered by decorators. You can specify its closed versions by `IRegistrationContainer.RegisterVersioned(Type closedGenericService)` method.
