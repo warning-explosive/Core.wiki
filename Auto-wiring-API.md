@@ -49,16 +49,12 @@ Supported collections types for injection:
 
 ## Attributes
 
-**LifestyleAttribute** - all implementations of services must be marked with `LifestyleAttribute`. This attribute specifies details for container which controls creation and lifetime of service instances.
+**ComponentAttribute** - all implementations of services should be marked with `ComponentAttribute`. This attribute specifies details for container which controls creation and lifetime of service instances.
 
-**ManualRegistrationAttribute** - implementations marked with this attribute will be skipped in auto-registration stage, but must be registered manually with `IRegistrationContainer` API. After registration if any types marked with `ManualRegistrationAttribute` weren't registered, container would throw an exception.
+    [Component(EnLifestyle.Singleton, EnComponentKind.Regular)]
+    class ServiceImpl : IService
 
-**UnregisteredAttribute** - implementations marked with this attribute will be skipped in auto-registration stage. After registration if any types marked with ` UnregisteredAttribute` finded, container would throw an exception.
+    [Component(EnLifestyle.Transient, EnComponentKind.OpenGenericFallback)]
+    class OpenGenericServiceImpl<T> : IOpenGenericService<T>
 
-**OpenGenericFallBackAttribute** - for generic services, e.g. `ISomeService<TContext>`, where we want to have the default open-generic implementation.
-
-    [Lifestyle(EnLifestyle.Transient)]
-    [OpenGenericFallBack(typeof(IOpenGenericTestService<>))]
-    class OpenGenericTestServiceImpl<T> : IOpenGenericTestService<T>
-
-**DependencyAttribute** - sorts decorators, collection resolvable services and [versions](https://github.com/warning-explosive/Core/wiki/Versioned-services) by specified dependencies.
+**DependencyAttribute** - sorts decorators and collection resolvable services by specified dependencies.
