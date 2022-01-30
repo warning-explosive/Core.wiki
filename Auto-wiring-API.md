@@ -15,13 +15,14 @@
 
 **`IExternalResolvable<TService>`** - `IResolvable` analogue for third-party types.
 
-    MyType : IExternalResolvable<IComparable<string>> { }
-    DependencyContainer.Resolve<IComparable<string>>();    // returns MyType instance as IComparable<string> service
+    class ThirdPartyServiceImplementation : IComparable<string>, IExternalResolvable<IComparable<string>> { }
+
+    DependencyContainer.Resolve<IComparable<string>>();    // returns ThirdPartyServiceImplementation instance as IComparable<string> service
 
 
 **`ICollectionResolvable<TService>`** - represents resolvable collection of services.
 
-    interface ISomeService : ICollectionResolvable<ISomeService>
+    class SomeService : ISomeService, ICollectionResolvable<ISomeService> { }
 
     DependencyContainer.ResolveCollection<ISomeService>();          // returns IEnumerable<ISomeService>
     DependencyContainer.ResolveCollection(typeof(ISomeService));    // returns IEnumerable<object>
@@ -40,11 +41,7 @@ Supported collections types for injection:
 
 **`IDecorator<TService>`** - represents decorator, which registered in container and applied on single resolvable service.
 
-**`IConditionalDecorator<TServiceCollection, TAttribute>`** - represents decorator, which registered in container and applied conditionally on single resolvable service marked with specified attribute.
-
 **`ICollectionDecorator<TServiceCollection>`** - represents decorator, which registered in container and applied on each collection resolvable service.
-
-**`IConditionalCollectionDecorator<TServiceCollection, TAttribute>`** - represents decorator, which registered in container and applied conditionally on each collection resolvable service marked with specified attribute.
 
 
 ## Attributes
@@ -57,4 +54,8 @@ Supported collections types for injection:
     [Component(EnLifestyle.Transient, EnComponentKind.OpenGenericFallback)]
     class OpenGenericServiceImpl<T> : IOpenGenericService<T>
 
-**DependencyAttribute** - sorts decorators and collection resolvable services by specified dependencies.
+**ComponentOverrideAttribute** - allows to define component override and that should be manually registered in the dependency container.
+
+**ManuallyRegisteredComponentAttribute** - suspends auto registration for exact component and requires providing of the manual registration.
+
+**DependencyAttribute**, **DependentAttribute** - sorts decorators and collection resolvable services by specified dependencies.
