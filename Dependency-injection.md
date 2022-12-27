@@ -1,6 +1,6 @@
 Dependency container solves next problems:
-* **Automatic object composition** by interfaces `IResolvable<>, ICollectionResolvable, IDecorator<>, IInitializable<>`;
-* **Object lifetime management** by `ComponentAttribure`;
+* **Automatic object composition and lifetime management** by `ComponentAttribure` and interfaces `IResolvable<>, ICollectionResolvable, IDecorator<>, IInitializable<>`;
+* **Manual object composition and lifetime management** by `IManualRegistration, IComponentsOverride`;
 
 Dependency container works with components and services:
 * **Components** are classes inherited from resolvable interface and marked with `ComponentAttribure` that could be injected in another component as dependency, e.g. via constructor injection, or resolved directly from the `IDependencyContainer` instance.
@@ -37,7 +37,7 @@ Dependency container works with components and services:
     }
 
 
-**`IInitializable<TRunTimeData>`** - represents component that should be resolved manually with specific run-time data. 
+**`IInitializable<TRunTimeData>`** - represents component that should be resolved manually with specific run-time data, and cannot be injected. 
 
     [Component(EnLifestyle.Singleton)] class Component : IService, IResolvable<IService>, IInitializable<string>
     {
